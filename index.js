@@ -152,6 +152,22 @@ app.get("/api/cart", async (req, res) => {
 });
 
 /**
+ * Shopify Order Create Webhook
+ */
+app.post("/api/webhooks/orders/create", (req, res) => {
+  console.log("Order Create Webhook:", JSON.stringify(req.body, null, 2));
+  res.status(200).send("OK");
+});
+
+/**
+ * Shopify Order Update Webhook
+ */
+app.post("/api/webhooks/orders/update", (req, res) => {
+  console.log("Order Update Webhook:", JSON.stringify(req.body, null, 2));
+  res.status(200).send("OK");
+});
+
+/**
  * Start Server
  */
 app.listen(port, () => {
