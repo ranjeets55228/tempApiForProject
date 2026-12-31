@@ -2,11 +2,11 @@ const express = require("express");
 const router = express.Router();
 const webhookController = require("../controllers/webhookController");
 
-// Receiver
-router.post("/*", webhookController.receiveWebhook);
+// Receiver (Express v5 named wildcard)
+router.post("/*splat", webhookController.receiveWebhook);
 
 // Viewers (Keep /last above the general wildcard)
-router.get("/*/last", webhookController.getLastWebhook);
-router.get("/*", webhookController.getWebhooksByType);
+router.get("/*splat/last", webhookController.getLastWebhook);
+router.get("/*splat", webhookController.getWebhooksByType);
 
 module.exports = router;
