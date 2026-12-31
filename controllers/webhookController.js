@@ -1,12 +1,14 @@
-// Temporary in-memory store separated by webhook path
 const webhookStore = {};
 const MAX_LOGS_PER_TOPIC = 25;
 
-// POST /api/webhooks/*
+// POST /api/webhooks/*splat
 exports.receiveWebhook = (req, res) => {
   res.status(200).send("OK");
 
-  const webhookType = req.params[0]; // e.g., "orders/create"
+  const webhookType = Array.isArray(req.params.splat)
+    ? req.params.splat.join("/")
+    : req.params.splat;
+
   if (!webhookStore[webhookType]) {
     webhookStore[webhookType] = [];
   }
@@ -28,9 +30,12 @@ exports.receiveWebhook = (req, res) => {
   );
 };
 
-// GET /api/webhooks/*/last
+// GET /api/webhooks/*splat/last
 exports.getLastWebhook = (req, res) => {
-  const webhookType = req.params[0];
+  const webhookType = Array.isArray(req.params.splat)
+    ? req.params.splat.join("/")
+    : req.params.splat;
+
   const logs = webhookStore[webhookType] || [];
 
   if (logs.length === 0) {
@@ -43,9 +48,12 @@ exports.getLastWebhook = (req, res) => {
   res.send(JSON.stringify(logs[0], null, 2));
 };
 
-// GET /api/webhooks/*
+// GET /api/webhooks/*splat
 exports.getWebhooksByType = (req, res) => {
-  const webhookType = req.params[0];
+  const webhookType = Array.isArray(req.params.splat)
+    ? req.params.splat.join("/")
+    : req.params.splat;
+
   const logs = webhookStore[webhookType] || [];
 
   res.setHeader("Content-Type", "application/json");
